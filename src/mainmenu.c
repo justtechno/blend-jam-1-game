@@ -46,6 +46,7 @@ void deny_popup() {
 		DrawText(deny_phrases[mstate.deny_count - 1], popup.x + 10, popup.y + popup.height / 2, 20.0f, BLACK);
 	} else {
 		mstate.deny_count = 1;
+		DrawText(deny_phrases[mstate.deny_count - 1], popup.x + 10, popup.y + popup.height / 2, 20.0f, BLACK);
 	}
 	
 	Rectangle close_button = {
@@ -133,7 +134,7 @@ void draw_mainmenu() {
 	GuiSetStyle(BUTTON, BORDER_COLOR_NORMAL, 0x000000ff);
 	GuiSetStyle(BUTTON, BORDER_COLOR_PRESSED, 0x000000ff);
 	GuiSetStyle(BUTTON, BORDER_COLOR_FOCUSED, 0x000000ff);
-	if (GuiButton(credits_rect, "Game credits")) {
+	if (GuiButton(credits_rect, "Game credits") && !mstate.poped_up) {
 		
 	}
 
@@ -148,14 +149,14 @@ void draw_mainmenu() {
 	GuiSetStyle(BUTTON, BASE_COLOR_NORMAL, 0x2DC75Cff);
 	GuiSetStyle(BUTTON, BASE_COLOR_PRESSED, 0x2DC75Cff);
 	GuiSetStyle(BUTTON, BASE_COLOR_FOCUSED, 0x2DC75Cff);
-	if (GuiButton(play_rect, "Sign me up!")) {
+	if (GuiButton(play_rect, "Sign me up!") && !mstate.poped_up) {
 		
 	}
 
 	GuiSetStyle(BUTTON, BASE_COLOR_NORMAL, 0xBD0A0Aff);
 	GuiSetStyle(BUTTON, BASE_COLOR_PRESSED, 0xBD0A0Aff);
 	GuiSetStyle(BUTTON, BASE_COLOR_FOCUSED, 0xBD0A0Aff);
-	if (GuiButton(nah_rect, "Nah")) {
+	if (GuiButton(nah_rect, "Nah") && !mstate.poped_up) {
 		mstate.deny_count++;
 		mstate.poped_up = true;
 	}
@@ -167,7 +168,7 @@ void draw_mainmenu() {
 		.height = 20,
 		.width = 20,
 	};
-	if (GuiButton(close_button, GuiIconText(ICON_CROSS, nullptr))) {	
+	if (GuiButton(close_button, GuiIconText(ICON_CROSS, nullptr)) && !mstate.poped_up) {	
 		mstate.deny_count++;
 		mstate.poped_up = true;
 	}
@@ -176,5 +177,6 @@ void draw_mainmenu() {
 	// drawing popup if needed
 	if (mstate.poped_up) {
 		deny_popup();
+		mstate.edit_mode = false;
 	}
 }
