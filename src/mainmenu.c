@@ -79,7 +79,7 @@ void draw_mainmenu() {
 	draw_lines_rect(paper, border_color, 5.0f);
 
 	// text
-	char *text = "You have been recommended to me by your previous employers \n at Camera Security Corp., and I desparately need \n your assistance. I have stumbled upon an aamazing \ndiscovery for all of catkind, and I need to protect it at all costs. \n\n\n If you humbly accept this employment, please sign below. I \n hardly except trouble, but you never know...";
+	char *text = "You have been recommended to me by your previous employers \n at Camera Security Corp., and I deseparately need \n your assistance. I have stumbled upon an amazing \ndiscovery for all of catkind, and I need to protect it at all costs. \n\n\n If you humbly accept this employment, please sign below. I \n hardly expect trouble, but you never know...";
 	DrawText(text, paper.x + 10, paper.y + 100, 18.0f, BLACK);
 
 	// name input
