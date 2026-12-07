@@ -16,6 +16,16 @@
 },
 {
   "directory": "/home/justtechno/Projects/game_for_jam/blend_jam_1",
+  "arguments": ["/usr/bin/gcc", "-c", "-m64", "-g", "-O0", "-std=c23", "-Iinclude", "-DDEBUG", "-Wall", "-Wextra", "-o", "build/.objs/cat_nipped/linux/x86_64/debug/src/gameplay/gameplay_objects.c.o", "src/gameplay/gameplay_objects.c"],
+  "file": "src/gameplay/gameplay_objects.c"
+},
+{
+  "directory": "/home/justtechno/Projects/game_for_jam/blend_jam_1",
+  "arguments": ["/usr/bin/gcc", "-c", "-m64", "-g", "-O0", "-std=c23", "-Iinclude", "-DDEBUG", "-Wall", "-Wextra", "-o", "build/.objs/cat_nipped/linux/x86_64/debug/src/gameplay/gameplay_hud.c.o", "src/gameplay/gameplay_hud.c"],
+  "file": "src/gameplay/gameplay_hud.c"
+},
+{
+  "directory": "/home/justtechno/Projects/game_for_jam/blend_jam_1",
   "arguments": ["/usr/bin/gcc", "-c", "-m64", "-g", "-O0", "-std=c23", "-Iinclude", "-DDEBUG", "-Wall", "-Wextra", "-o", "build/.objs/cat_nipped/linux/x86_64/debug/src/gameplay/gameplay_main.c.o", "src/gameplay/gameplay_main.c"],
   "file": "src/gameplay/gameplay_main.c"
 }]

@@ -1,11 +1,12 @@
 #pragma once
 #include <raylib.h>
-
+#include <gameplay/gameplay_objects.h>
 
 typedef struct {
 	float phi;
 	float theta;
 } angle;
+
 
 typedef struct {
 	Camera3D cameras[5];
@@ -13,7 +14,7 @@ typedef struct {
 	angle camera_angles[5];
 	int active_camera;
 	bool camera_movement;
-	BoundingBox walls[1000];
+	object walls[1000];
 } level;
 
 

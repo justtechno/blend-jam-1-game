@@ -14,6 +14,7 @@ game_state gstate;
 gameplay_state gpstate = {
 	.levels_count = 1,
 	.level = 0,
+	.instruction_poped_up = false,
 	.levels = {
 		(level) {
 			.active_camera = 0,
@@ -41,35 +42,28 @@ gameplay_state gpstate = {
 			},
 			.cameras = {
 				(Camera3D){
-					.position =	(Vector3){.x = 0.0f, .y = 10.0f, .z = 0.0f},
+					.position =	(Vector3){.x = 0.0f, .y = 70.0f, .z = 0.0f},
 					.target   = (Vector3){.x = 10.0f, .y = 10.0f, .z = 10.0f},
 					.up		  =	(Vector3){.x = 0.0f, .y = 1.0f, .z = 0.0f},
 					.fovy	  = 45.0f,
 					.projection = CAMERA_PERSPECTIVE,
 				},
 				(Camera3D){
-					.position =	(Vector3){.x = 0.0f, .y = 10.0f, .z = 0.0f},
-					.target   = (Vector3){.x = 100.0f, .y = 0.0f, .z = 100.0f},
-					.up		  =	(Vector3){.x = 0.0f, .y = 1.0f, .z = 0.0f},
-					.fovy	  = 45.0f,
-					.projection = CAMERA_PERSPECTIVE,
-				},
-				(Camera3D){
-					.position =	(Vector3){.x = 100.0f, .y = 10.0f, .z = 0.0f},
+					.position =	(Vector3){.x = 750.0f, .y = 80.0f, .z = -74.0f},
 					.target   = (Vector3){.x = 90.0f, .y = 0.0f, .z = 10.0f},
 					.up		  =	(Vector3){.x = 0.0f, .y = 1.0f, .z = 0.0f},
 					.fovy	  = 45.0f,
 					.projection = CAMERA_PERSPECTIVE,
 				},
 				(Camera3D){
-					.position =	(Vector3){.x = 0.0f, .y = 10.0f, .z = 0.0f},
-				.target   = (Vector3){.x = -90.0f, .y = 0.0f, .z = 10.0f},
+					.position =	(Vector3){.x = 74.0f, .y = 80.0f, .z = 750.0f},
+					.target   = (Vector3){.x = -90.0f, .y = 0.0f, .z = 0.0f},
 					.up		  =	(Vector3){.x = 0.0f, .y = 1.0f, .z = 0.0f},
 					.fovy	  = 45.0f,
 					.projection = CAMERA_PERSPECTIVE,
 				},
 				(Camera3D){
-					.position =	(Vector3){.x = 0.0f, .y = 10.0f, .z = 0.0f},
+					.position =	(Vector3){.x =-74.0f, .y = 80.0f, .z = -750.0f},
 					.target   = (Vector3){.x = 10.0f, .y = 0.0f, .z = 10.0f},
 					.up		  =	(Vector3){.x = 0.0f, .y = 1.0f, .z = 0.0f},
 					.fovy	  = 45.0f,
@@ -78,12 +72,12 @@ gameplay_state gpstate = {
 			},
 			.camera_names = {
 				"MAIN",
-				"CONTROL",
 				"HALLWAY-1", 
 				"HALLWAY-2",
 				"HALLWAY-3"
 			},
 			.camera_movement = false,
+			.walls = { {} },
 		}
 	},
 };

@@ -7,6 +7,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <gameplay/gameplay_state.h>
+#include <gameplay/gameplay_objects.h>
 
 mainmenu_state mstate = {
 	.edit_mode = true,
@@ -150,6 +151,122 @@ void draw_mainmenu() {
 	GuiSetStyle(BUTTON, BASE_COLOR_PRESSED, 0x259949ff);
 	GuiSetStyle(BUTTON, BASE_COLOR_FOCUSED, 0x259949ff);
 	if (GuiButton(play_rect, "Sign me up!") && !mstate.poped_up) {
+		object newarr[] = {
+			(object){
+				.model = LoadModelFromMesh(GenMeshPlane(10000, 10000, 1, 1)),
+				.pos = {0, 0, 0},
+				.col = GRAY,
+			},
+			(object){
+				.model = LoadModelFromMesh(GenMeshCube(500, 100, 1)),
+				.pos = {300, 50, 500},
+				.col = WHITE,
+			},
+			(object){
+				.model = LoadModelFromMesh(GenMeshCube(500, 100, 1)),
+				.pos = {-300, 50, 500},
+				.col = WHITE,
+			},
+			(object){
+				.model = LoadModelFromMesh(GenMeshCube(100, 10, 1)),
+				.pos = {0, 95.0f, 500},
+				.col = WHITE,
+			},
+			(object){
+				.model = LoadModelFromMesh(GenMeshCube(500, 100, 1)),
+				.pos = {300, 50, -500},
+				.col = WHITE,
+			},
+			(object){
+				.model = LoadModelFromMesh(GenMeshCube(500, 100, 1)),
+				.pos = {-300, 50, -500},
+				.col = WHITE,
+			},
+			(object){
+				.model = LoadModelFromMesh(GenMeshCube(100, 10, 1)),
+				.pos = {0, 95.0f, -500},
+				.col = WHITE,
+			},	
+			(object){
+				.model = LoadModelFromMesh(GenMeshCube(1, 100, 500)),
+				.pos = {500, 50, -300},
+				.col = WHITE,
+			},
+			(object){
+				.model = LoadModelFromMesh(GenMeshCube(1, 100, 500)),
+				.pos = {500, 50, 300},
+				.col = WHITE,
+			},
+			(object){
+				.model = LoadModelFromMesh(GenMeshCube(1, 10, 100)),
+				.pos = {500, 95.0f, 0},
+				.col = WHITE,
+			},
+			(object){
+				.model = LoadModelFromMesh(GenMeshCube(1, 100, 1000)),
+				.pos = {-500, 50, 0},
+				.col = WHITE,
+			},	
+			(object){
+				.model = LoadModelFromMesh(GenMeshCube(1, 100, 500)),
+				.pos = {75, 50, 750},
+				.col = WHITE,
+			},
+			(object){
+				.model = LoadModelFromMesh(GenMeshCube(1, 100, 500)),
+				.pos = {-75, 50, 750},
+				.col = WHITE,
+			},
+			(object){
+				.model = LoadModelFromMesh(GenMeshCube(1, 100, 500)),
+				.pos = {75, 50, -750},
+				.col = WHITE,
+			},
+			// end of hallway
+			(object){
+				.model = LoadModelFromMesh(GenMeshCube(150, 100, 1)),
+				.pos = {0, 50, 1000},
+				.col = WHITE,
+			},
+			(object){
+				.model = LoadModelFromMesh(GenMeshCube(1, 100, 500)),
+				.pos = {-75, 50, -750},
+				.col = WHITE,
+			},
+			(object){
+				.model = LoadModelFromMesh(GenMeshCube(500, 100, 1)),
+				.pos = {750, 50, -75},
+				.col = WHITE,
+			},
+			// end of hallway
+			(object){
+				.model = LoadModelFromMesh(GenMeshCube(1, 100, 150)),
+				.pos = {1000, 50, 0},
+				.col = WHITE,
+			},
+			(object){
+				.model = LoadModelFromMesh(GenMeshCube(500, 100, 1)),
+				.pos = {750, 50, 75},
+				.col = WHITE,
+			},
+			(object){
+				.model = LoadModelFromMesh(GenMeshCube(1, 100, 500)),
+				.pos = {-75, 50, -750},
+				.col = WHITE,
+			},
+			// end of hallway
+			(object){
+				.model = LoadModelFromMesh(GenMeshCube(150, 100, 1)),
+				.pos = {0, 50, -1000},
+				.col = WHITE,
+			},
+			(object){
+				.model = LoadModelFromMesh(GenMeshPlane(1000, 1000, 1, 1)),
+				.pos = {100, 100, 100},
+				.col = GRAY,
+			}
+		};
+		memcpy(gpstate.levels[0].walls, newarr, sizeof(newarr));
 		gstate.current_scene = SCENE_GAME;
 	}
 
