@@ -1,10 +1,11 @@
-set_project("blendjam_game")
+set_project("cat_nipped")
 add_rules("mode.debug", "mode.release", "plugin.compile_commands.autoupdate")
 add_requires("raylib")
 
-target("blendjam_game")
+target("cat_nipped")
     set_kind("binary")
     add_files("src/*.c")
+    add_files("src/gameplay/*.c")
 	add_includedirs("include")
 	add_cflags("-Wall", "-Wextra")
     add_packages("raylib")
@@ -18,6 +19,6 @@ target("blendjam_game")
 	if is_plat("wasm") then
 		add_defines("PLATFORM_WEB")
 		set_extension(".html")
-		add_ldflags("-sUSE_GLFW=3", "-sALLOW_MEMORY_GROWTH=1", {force = true})
+		add_ldflags("-sUSE_GLFW=3", "-sALLOW_MEMORY_GROWTH=1", "--shell-file", "src/third-party/minishell.html", {force = true})
 	end
 

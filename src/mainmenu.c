@@ -6,6 +6,7 @@
 #include <mainmenu.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <gameplay/gameplay_state.h>
 
 mainmenu_state mstate = {
 	.edit_mode = true,
@@ -145,17 +146,16 @@ void draw_mainmenu() {
 	GuiSetStyle(BUTTON, BORDER_COLOR_NORMAL, 0);
 	GuiSetStyle(BUTTON, BORDER_COLOR_PRESSED, 0);
 	GuiSetStyle(BUTTON, BORDER_COLOR_FOCUSED, 0);
-
 	GuiSetStyle(BUTTON, BASE_COLOR_NORMAL, 0x2DC75Cff);
-	GuiSetStyle(BUTTON, BASE_COLOR_PRESSED, 0x2DC75Cff);
-	GuiSetStyle(BUTTON, BASE_COLOR_FOCUSED, 0x2DC75Cff);
+	GuiSetStyle(BUTTON, BASE_COLOR_PRESSED, 0x259949ff);
+	GuiSetStyle(BUTTON, BASE_COLOR_FOCUSED, 0x259949ff);
 	if (GuiButton(play_rect, "Sign me up!") && !mstate.poped_up) {
-		
+		gstate.current_scene = SCENE_GAME;
 	}
 
 	GuiSetStyle(BUTTON, BASE_COLOR_NORMAL, 0xBD0A0Aff);
-	GuiSetStyle(BUTTON, BASE_COLOR_PRESSED, 0xBD0A0Aff);
-	GuiSetStyle(BUTTON, BASE_COLOR_FOCUSED, 0xBD0A0Aff);
+	GuiSetStyle(BUTTON, BASE_COLOR_PRESSED, 0x8A0808ff);
+	GuiSetStyle(BUTTON, BASE_COLOR_FOCUSED, 0x8A0808ff);
 	if (GuiButton(nah_rect, "Nah") && !mstate.poped_up) {
 		mstate.deny_count++;
 		mstate.poped_up = true;
