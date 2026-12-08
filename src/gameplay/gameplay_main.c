@@ -2,6 +2,7 @@
 #include <gameplay/gameplay_main.h>
 #include <gameplay/gameplay_hud.h>
 #include <gameplay/gameplay_objects.h>
+#include <rlgl.h>
 #include <game_state.h>
 #include <raylib.h>
 #include <raymath.h>
@@ -56,9 +57,11 @@ void gameplay_iterate() {
 
 	// drawing
 	BeginMode3D(gpstate.levels[current_level].cameras[current_camera]);
-		for (int i = 0; i < 1000; i++) {
+		rlDisableBackfaceCulling();
+		for (int i = 0; i < 10000; i++) {
 			draw_object(gpstate.levels[current_level].walls[i]);
 		}
+		rlEnableBackfaceCulling();
 	EndMode3D();
 	if (gpstate.instruction_poped_up) {
 		instruction_popup();

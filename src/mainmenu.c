@@ -1,6 +1,7 @@
 #include <raylib.h>
 #define RAYGUI_IMPLEMENTATION
 #include <raygui.h>
+#include <raymath.h>
 #include <helper.h>
 #include <game_state.h>
 #include <mainmenu.h>
@@ -222,12 +223,33 @@ void draw_mainmenu() {
 				.pos = {75, 50, -750},
 				.col = WHITE,
 			},
-			// end of hallway
 			(object){
-				.model = LoadModelFromMesh(GenMeshCube(150, 100, 1)),
-				.pos = {0, 50, 1000},
+				.model = LoadModelFromMesh(GenMeshCube(1, 100, 500)),
+				.pos = {-75, 50, 1250},
 				.col = WHITE,
 			},
+			(object){
+				.model = LoadModelFromMesh(GenMeshCube(1, 100, 500)),
+				.pos = {75, 50, 1250},
+				.col = WHITE,
+			},
+			(object){
+				.model = LoadModelFromMesh(GenMeshCube(1, 100, 500)),
+				.pos = {-75, 50, 1750},
+				.col = WHITE,
+			},
+			(object){
+				.model = LoadModelFromMesh(GenMeshCube(1, 100, 500)),
+				.pos = {75, 50, 1750},
+				.col = WHITE,
+			},
+			// end of hallway 2
+			(object){
+				.model = LoadModelFromMesh(GenMeshCube(150, 100, 1)),
+				.pos = {0, 50, 2000},
+				.col = WHITE,
+			},
+			// hallway 1
 			(object){
 				.model = LoadModelFromMesh(GenMeshCube(1, 100, 500)),
 				.pos = {-75, 50, -750},
@@ -238,12 +260,33 @@ void draw_mainmenu() {
 				.pos = {750, 50, -75},
 				.col = WHITE,
 			},
-			// end of hallway
 			(object){
-				.model = LoadModelFromMesh(GenMeshCube(1, 100, 150)),
-				.pos = {1000, 50, 0},
+				.model = LoadModelFromMesh(GenMeshCube(500, 100, 1)),
+				.pos = {1250, 50, -75},
 				.col = WHITE,
 			},
+			(object){
+				.model = LoadModelFromMesh(GenMeshCube(500, 100, 1)),
+				.pos = {1250, 50, 75},
+				.col = WHITE,
+			},
+			(object){
+				.model = LoadModelFromMesh(GenMeshCube(500, 100, 1)),
+				.pos = {1750, 50, -75},
+				.col = WHITE,
+			},
+			(object){
+				.model = LoadModelFromMesh(GenMeshCube(500, 100, 1)),
+				.pos = {1750, 50, 75},
+				.col = WHITE,
+			},
+			// end of hallway 1
+			(object){
+				.model = LoadModelFromMesh(GenMeshCube(1, 100, 150)),
+				.pos = {2000, 50, 0},
+				.col = WHITE,
+			},
+			// hallway 3
 			(object){
 				.model = LoadModelFromMesh(GenMeshCube(500, 100, 1)),
 				.pos = {750, 50, 75},
@@ -254,17 +297,38 @@ void draw_mainmenu() {
 				.pos = {-75, 50, -750},
 				.col = WHITE,
 			},
-			// end of hallway
 			(object){
-				.model = LoadModelFromMesh(GenMeshCube(150, 100, 1)),
-				.pos = {0, 50, -1000},
+				.model = LoadModelFromMesh(GenMeshCube(1, 100, 500)),
+				.pos = {-75, 50, -1250},
 				.col = WHITE,
 			},
 			(object){
-				.model = LoadModelFromMesh(GenMeshPlane(1000, 1000, 1, 1)),
-				.pos = {100, 100, 100},
+				.model = LoadModelFromMesh(GenMeshCube(1, 100, 500)),
+				.pos = {75, 50, -1250},
+				.col = WHITE,
+			},
+			(object){
+				.model = LoadModelFromMesh(GenMeshCube(1, 100, 500)),
+				.pos = {-75, 50, -1750},
+				.col = WHITE,
+			},
+			(object){
+				.model = LoadModelFromMesh(GenMeshCube(1, 100, 500)),
+				.pos = {75, 50, -1750},
+				.col = WHITE,
+			},
+			// end of hallway
+			(object){
+				.model = LoadModelFromMesh(GenMeshCube(150, 100, 1)),
+				.pos = {0, 50, -2000},
+				.col = WHITE,
+			},
+			// roof
+			(object){
+				.model = LoadModelFromMesh(GenMeshCube(10000, 10, 10000)),
+				.pos = { 0.0f, 100.0f, 0.0f },
 				.col = GRAY,
-			}
+			},
 		};
 		memcpy(gpstate.levels[0].walls, newarr, sizeof(newarr));
 		gstate.current_scene = SCENE_GAME;
