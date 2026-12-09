@@ -1,4 +1,5 @@
 #include <raylib.h>
+#include <raymath.h>
 #include <game_state.h>
 #include <mainmenu.h>
 #include <helper.h>
@@ -7,6 +8,8 @@
 #ifdef PLATFORM_WEB
 	#include <emscripten/emscripten.h>
 #endif
+#define RLIGHTS_IMPLEMENTATION
+#include <rlights.h>
 
 float dt;
 
@@ -82,6 +85,27 @@ gameplay_state gpstate = {
 	},
 };
 
+#ifdef PLATFORM_DESKTOP
+#	define FSPATH "shaders/glsl330/lighting.fs"
+#	define VSPATH "shaders/glsl330/lighting.vs"
+#else
+#	define FSPATH "shaders/glsl100/lighting.fs"
+#	define VSPATH "shaders/glsl100/lighting.vs"
+#endif
+
+const char vs_code[] = {
+#embed VSPATH
+, '\0'
+};
+
+const char fs_code[] = {
+#embed FSPATH
+, '\0'
+};
+
+Shader shader_light;
+Light lights[MAX_LIGHTS];
+
 void update() {
 	dt = GetFrameTime();
 	BeginDrawing();
@@ -106,7 +130,15 @@ int main() {
 	// initial window setup
 	InitWindow(1024, 512, "blendjam_game");
 	SetExitKey(0);
+	shader_light = LoadShaderFromMemory(vs_code, fs_code);
+	shader_light.locs[SHADER_LOC_VECTOR_VIEW] = GetShaderLocation(shader_light, "viewPos");
+	int ambient_loc = GetShaderLocation(shader_light, "ambient");
+	SetShaderValue(shader_light, ambient_loc, (float[4]){ 0.1f, 0.1f, 0.1f, 1.0f }, SHADER_UNIFORM_VEC4);
 
+	// light sources
+	Color light = (Color){200, 200, 200, 255};
+	lights[0] = CreateLight(LIGHT_POINT, (Vector3){.x = 0, .y = 80, .z = -750}, Vector3Zero(), light, shader_light);
+  
 	// setting up the state variables
 	gstate.current_scene = SCENE_MAINMENU;
 	gstate.player_name[0] = '\0';

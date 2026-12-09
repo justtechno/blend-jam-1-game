@@ -330,6 +330,10 @@ void draw_mainmenu() {
 				.col = GRAY,
 			},
 		};
+		int wallcount = sizeof(newarr) / sizeof(newarr[0]);
+		for (int i = 0; i < wallcount; i++) {
+			newarr[i].model.materials[0].shader = shader_light;
+		}
 		memcpy(gpstate.levels[0].walls, newarr, sizeof(newarr));
 		gstate.current_scene = SCENE_GAME;
 	}

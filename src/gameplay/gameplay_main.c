@@ -3,6 +3,7 @@
 #include <gameplay/gameplay_hud.h>
 #include <gameplay/gameplay_objects.h>
 #include <rlgl.h>
+#include <rlights.h>
 #include <game_state.h>
 #include <raylib.h>
 #include <raymath.h>
@@ -51,15 +52,27 @@ void gameplay_iterate() {
 	dir.z = cosf(gpstate.levels[current_level].camera_angles[current_camera].phi) * cosf(gpstate.levels[current_level].camera_angles[current_camera].theta);
 	gpstate.levels[current_level].cameras[current_camera].target = Vector3Add(gpstate.levels[current_level].cameras[current_camera].position, dir);
 	
+	// updating shader
+	float camera_pos[3] = {gpstate.levels[current_level].cameras[current_camera].position.x, gpstate.levels[current_level].cameras[current_camera].position.y, gpstate.levels[current_level].cameras[current_camera].position.z};
+	SetShaderValue(shader_light, shader_light.locs[SHADER_LOC_VECTOR_VIEW], camera_pos, SHADER_UNIFORM_VEC3);
+
 	// side text
 	char text[256];
 	sprintf(text, "OPERATOR - %s\nCAMERA - %s\nSEE INSTRUCTION BY PRESSING F1", gstate.player_name, gpstate.levels[current_level].camera_names[current_camera]);
 
 	// drawing
 	BeginMode3D(gpstate.levels[current_level].cameras[current_camera]);
-		rlDisableBackfaceCulling();
-		for (int i = 0; i < 10000; i++) {
-			draw_object(gpstate.levels[current_level].walls[i]);
+		BeginShaderMode(shader_light);
+			for (int i = 0; i < 10000; i++) {
+				draw_object(gpstate.levels[current_level].walls[i]);
+			}
+		EndShaderMode();
+		for (int i = 0; i < MAX_LIGHTS; i++) {
+			if (lights[i].enabled) {
+				DrawSphereEx(lights[i].position, 0.2f, 8, 8, lights[i].color);
+			} else {
+				DrawSphereWires(lights[i].position, 0.2f, 8, 8, lights[i].color);
+			}
 		}
 		rlEnableBackfaceCulling();
 	EndMode3D();
