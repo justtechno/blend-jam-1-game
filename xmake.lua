@@ -20,5 +20,7 @@ target("cat_nipped")
 		add_defines("PLATFORM_WEB")
 		set_extension(".html")
 		add_ldflags("-sUSE_GLFW=3", "-sALLOW_MEMORY_GROWTH=1", "--shell-file", "src/third-party/minishell.html", {force = true})
+	else
+		add_defines("PLATFORM_DESKTOP")
 	end
 

@@ -50,6 +50,7 @@ typedef struct {
     Vector3 target;
     Color color;
     float attenuation;
+	float radius;
     
     // Shader locations
     int enabledLoc;
@@ -58,6 +59,7 @@ typedef struct {
     int targetLoc;
     int colorLoc;
     int attenuationLoc;
+	int radiusLoc;
 } Light;
 
 // Light type
@@ -129,6 +131,7 @@ Light CreateLight(int type, Vector3 position, Vector3 target, Color color, Shade
         light.position = position;
         light.target = target;
         light.color = color;
+		light.radius = 450.0f;
 
         // NOTE: Lighting shader naming must be the provided ones
         light.enabledLoc = GetShaderLocation(shader, TextFormat("lights[%i].enabled", lightsCount));
@@ -136,7 +139,8 @@ Light CreateLight(int type, Vector3 position, Vector3 target, Color color, Shade
         light.positionLoc = GetShaderLocation(shader, TextFormat("lights[%i].position", lightsCount));
         light.targetLoc = GetShaderLocation(shader, TextFormat("lights[%i].target", lightsCount));
         light.colorLoc = GetShaderLocation(shader, TextFormat("lights[%i].color", lightsCount));
-
+		light.radiusLoc = GetShaderLocation(shader, TextFormat("lights[%i].radius", lightsCount));
+		
         UpdateLightValues(shader, light);
         
         lightsCount++;
@@ -165,6 +169,8 @@ void UpdateLightValues(Shader shader, Light light)
     float color[4] = { (float)light.color.r/(float)255, (float)light.color.g/(float)255, 
                        (float)light.color.b/(float)255, (float)light.color.a/(float)255 };
     SetShaderValue(shader, light.colorLoc, color, SHADER_UNIFORM_VEC4);
+	SetShaderValue(shader, light.attenuationLoc, &light.attenuation, SHADER_UNIFORM_FLOAT);
+	SetShaderValue(shader, light.radiusLoc, &light.radius, SHADER_UNIFORM_FLOAT);
 }
 
 #endif // RLIGHTS_IMPLEMENTATION

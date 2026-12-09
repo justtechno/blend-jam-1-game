@@ -25,6 +25,7 @@ struct Light {
     vec3 position;
     vec3 target;
     vec4 color;
+	float radius;
 };
 
 // Input lighting values
@@ -41,7 +42,7 @@ void main()
     vec3 viewD = normalize(viewPos - fragPosition);
     vec3 specular = vec3(0.0);
 
-    vec4 tint = colDiffuse*fragColor;
+    vec4 tint = colDiffuse;
 
     // NOTE: Implement here your fragment shader code
 
@@ -60,13 +61,18 @@ void main()
             {
                 light = normalize(lights[i].position - fragPosition);
             }
-
+			float attenuation = 1.0;
+			if (lights[i].type == LIGHT_POINT) {
+				float distance = length(lights[i].position - fragPosition);
+				attenuation = clamp(1.0 - (distance / lights[i].radius), 0.0, 1.0);
+				attenuation *= attenuation;
+			}
             float NdotL = max(dot(normal, light), 0.0);
-            lightDot += lights[i].color.rgb*NdotL;
+            lightDot += lights[i].color.rgb * NdotL * attenuation;
 
             float specCo = 0.0;
             if (NdotL > 0.0) specCo = pow(max(0.0, dot(viewD, reflect(-(light), normal))), 16.0); // 16 refers to shine
-            specular += specCo;
+            specular += specCo * lights[i].color.rgb * attenuation;
         }
     }
 
